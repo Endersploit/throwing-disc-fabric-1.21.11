@@ -47,6 +47,7 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 	public static final int RICOCHET_EXTRA_TICKS = 6;  // each ricochet extends airtime
 	public static final double RICOCHET_SPEED_FACTOR = 1.2;
 	public static final double MAX_SPEED = 3.0;
+	public static final int MAX_OUTBOUND_TICKS = 100;   // after 5 seconds airborne it stops ricocheting and flies home
 	public static final int MAX_LIFETIME = 20 * 15;
 
 	private float damage = 8.0f;
@@ -112,7 +113,7 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 			return;
 		}
 
-		if (!returning && flightTicks >= outboundTicks) {
+		if (!returning && (flightTicks >= outboundTicks || flightTicks >= MAX_OUTBOUND_TICKS)) {
 			startReturn();
 		}
 
