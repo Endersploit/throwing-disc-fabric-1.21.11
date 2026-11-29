@@ -1,0 +1,9 @@
+{
+  "item.throwing_disc.copper_throwing_disc": "Copper Throwing Disc",
+  "entity.throwing_disc.throwing_disc": "Throwing Disc",
+  "item.throwing_disc.iron_throwing_disc": "Iron Throwing Disc",
+  "item.throwing_disc.golden_throwing_disc": "Golden Throwing Disc",
+  "item.throwing_disc.diamond_throwing_disc": "Diamond Throwing Disc",
+  "item.throwing_disc.netherite_throwing_disc": "Netherite Throwing Disc",
+  "itemGroup.throwing_disc": "Throwing Disc"
+}

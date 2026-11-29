@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "throwing_disc",
+  "version": "${version}",
+  "name": "Throwing Disc",
+  "description": "The returning, ricocheting, piercing Throwing Disc revealed at TwitchCon 2026, in copper, iron, golden, diamond and netherite.",
+  "license": "MIT",
+  "icon": "assets/throwing_disc/textures/item/iron_throwing_disc.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.noa.throwingdisc.ThrowingDiscMod"],
+    "client": ["com.noa.throwingdisc.client.ThrowingDiscClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
