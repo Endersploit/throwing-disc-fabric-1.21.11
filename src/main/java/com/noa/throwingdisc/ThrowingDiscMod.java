@@ -30,6 +30,8 @@ public class ThrowingDiscMod implements ModInitializer {
 			.trackingTickInterval(1)
 			.build(DISC_ENTITY_KEY));
 
+	public static final Item WOODEN = registerDisc(DiscTier.WOODEN);
+	public static final Item STONE = registerDisc(DiscTier.STONE);
 	public static final Item COPPER = registerDisc(DiscTier.COPPER);
 	public static final Item IRON = registerDisc(DiscTier.IRON);
 	public static final Item GOLDEN = registerDisc(DiscTier.GOLDEN);
@@ -52,6 +54,8 @@ public class ThrowingDiscMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
+			entries.add(WOODEN);
+			entries.add(STONE);
 			entries.add(COPPER);
 			entries.add(IRON);
 			entries.add(GOLDEN);

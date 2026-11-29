@@ -5,5 +5,7 @@
   "item.throwing_disc.golden_throwing_disc": "Golden Throwing Disc",
   "item.throwing_disc.diamond_throwing_disc": "Diamond Throwing Disc",
   "item.throwing_disc.netherite_throwing_disc": "Netherite Throwing Disc",
-  "itemGroup.throwing_disc": "Throwing Disc"
+  "itemGroup.throwing_disc": "Throwing Disc",
+  "item.throwing_disc.wooden_throwing_disc": "Wooden Throwing Disc",
+  "item.throwing_disc.stone_throwing_disc": "Stone Throwing Disc"
 }

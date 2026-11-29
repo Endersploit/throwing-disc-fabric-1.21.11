@@ -1,6 +1,6 @@
 # Throwing Disc (Fabric, Minecraft 1.21.11)
 
-The returning throwing disc revealed at TwitchCon San Diego 2026 (planned for the first game drop of 2027), in copper, iron, golden, diamond and netherite.
+The returning throwing disc revealed at TwitchCon San Diego 2026 (planned for the first game drop of 2027), in wooden, stone, copper, iron, golden, diamond and netherite.
 
 ## Reference (what the reveal shows)
 - Thrown by right-click, no charge, no cooldown, from either hand; returns to the hand it left.
@@ -8,7 +8,7 @@ The returning throwing disc revealed at TwitchCon San Diego 2026 (planned for th
 - Pierces every mob in its path (damage + knockback) and hits again on the way back.
 - Returns in about 1 second unless it ricochets; ricochets off hard blocks, going faster and staying airborne longer each bounce.
 - Breaks decorated pots like other projectiles.
-- Damage 7 to 9 HP depending on tier. Textures are the community recreations from the Minecraft Wiki, matched to the reveal.
+- Damage matches the sword of the same material (wooden 4, stone 5, copper 5, golden 4, iron 6, diamond 7, netherite 8). Textures are the community recreations from the Minecraft Wiki, matched to the reveal.
 - Recipes: four ingots/diamonds in a plus shape (centre empty); netherite via smithing (netherite upgrade template + diamond disc + netherite ingot).
 
 Details Mojang has not shown (sounds, exact speeds, durability) use closest vanilla-style values; tune constants in `ThrowingDiscEntity`/`DiscTier`.
