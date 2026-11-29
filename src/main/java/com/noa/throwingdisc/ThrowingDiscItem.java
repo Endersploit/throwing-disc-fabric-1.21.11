@@ -27,7 +27,12 @@ public class ThrowingDiscItem extends Item {
 	public ActionResult use(World world, PlayerEntity user, Hand hand) {
 		ItemStack held = user.getStackInHand(hand);
 		if (world instanceof ServerWorld serverWorld) {
-			ThrowingDiscEntity disc = new ThrowingDiscEntity(serverWorld, user, held.copyWithCount(1), hand, tier.damage(),
+			ItemStack thrown = held.copyWithCount(1);
+			if (!user.getAbilities().creativeMode) {
+				// every throw costs 1 durability (the disc breaks when it is caught/bounces at 0)
+				thrown.setDamage(Math.min(thrown.getMaxDamage(), thrown.getDamage() + 1));
+			}
+			ThrowingDiscEntity disc = new ThrowingDiscEntity(serverWorld, user, thrown, hand, tier.damage(),
 				user.getAbilities().creativeMode);
 			Vec3d look = user.getRotationVec(1.0f);
 			disc.setPosition(user.getEyePos().add(look.multiply(0.4)).subtract(0, 0.15, 0));

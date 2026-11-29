@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroups;
@@ -44,11 +45,23 @@ public class ThrowingDiscMod implements ModInitializer {
 
 	private static Item registerDisc(DiscTier tier) {
 		RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id(tier.itemName()));
-		Item.Settings settings = new Item.Settings().registryKey(key).maxCount(1);
+		Item.Settings settings = new Item.Settings().registryKey(key).maxDamage(tier.durability()).repairable(repairItem(tier));
 		if (tier == DiscTier.NETHERITE) {
 			settings = settings.fireproof();
 		}
 		return Registry.register(Registries.ITEM, key, new ThrowingDiscItem(tier, settings));
+	}
+
+	private static Item repairItem(DiscTier tier) {
+		return switch (tier) {
+			case WOODEN -> Items.OAK_PLANKS;
+			case STONE -> Items.COBBLESTONE;
+			case COPPER -> Items.COPPER_INGOT;
+			case IRON -> Items.IRON_INGOT;
+			case GOLDEN -> Items.GOLD_INGOT;
+			case DIAMOND -> Items.DIAMOND;
+			case NETHERITE -> Items.NETHERITE_INGOT;
+		};
 	}
 
 	@Override

@@ -16,7 +16,10 @@ import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.NbtComponent;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -58,6 +61,7 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 	private boolean returning;
 	private double speed = BASE_SPEED;
 	private boolean returned;
+	private int halfPoints; // 0 or 1: a pending half durability point from an odd number of bounces
 	private final Set<UUID> alreadyHit = new HashSet<>();
 
 	public ThrowingDiscEntity(EntityType<? extends ThrowingDiscEntity> type, World world) {
@@ -69,6 +73,8 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 		this(ThrowingDiscMod.DISC_ENTITY, world);
 		this.setOwner(owner);
 		this.dataTracker.set(STACK, stack);
+		NbtComponent carried = stack.get(DataComponentTypes.CUSTOM_DATA);
+		this.halfPoints = carried == null ? 0 : carried.copyNbt().getInt("HalfDurability", 0);
 		this.thrownFromOffhand = hand == Hand.OFF_HAND;
 		this.damage = damage;
 		this.creative = creative;
@@ -170,7 +176,62 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 		alreadyHit.clear(); // the disc can hit things again on the way back
 	}
 
+	private boolean isBroken(ItemStack stack) {
+		return stack.isDamageable() && stack.getDamage() >= stack.getMaxDamage();
+	}
+
+	/** Each ricochet costs 0.5 durability. Returns true if the disc broke. */
+	private boolean bounceDamage(ServerWorld world) {
+		if (creative) {
+			return false;
+		}
+		halfPoints++;
+		if (halfPoints < 2) {
+			return false;
+		}
+		halfPoints = 0;
+		ItemStack stack = getDiscStack().copy();
+		stack.setDamage(Math.min(stack.getMaxDamage(), stack.getDamage() + 1));
+		this.dataTracker.set(STACK, stack);
+		if (isBroken(stack)) {
+			breakDisc(world);
+			return true;
+		}
+		return false;
+	}
+
+	private void breakDisc(ServerWorld world) {
+		world.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_ITEM_BREAK.value(), SoundCategory.PLAYERS, 0.8f, 0.8f + world.random.nextFloat() * 0.4f);
+		returned = true;
+		this.discard();
+	}
+
+	/** Stack to hand back to the player, carrying over a pending half durability point. */
+	private ItemStack stackToReturn() {
+		ItemStack stack = getDiscStack().copy();
+		NbtCompound nbt = new NbtCompound();
+		NbtComponent existing = stack.get(DataComponentTypes.CUSTOM_DATA);
+		if (existing != null) {
+			nbt = existing.copyNbt();
+		}
+		if (halfPoints > 0) {
+			nbt.putInt("HalfDurability", halfPoints);
+			stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(nbt));
+		} else if (existing != null) {
+			nbt.remove("HalfDurability");
+			if (nbt.isEmpty()) {
+				stack.remove(DataComponentTypes.CUSTOM_DATA);
+			} else {
+				stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(nbt));
+			}
+		}
+		return stack;
+	}
+
 	private void ricochet(ServerWorld world, BlockHitResult hit) {
+		if (bounceDamage(world)) {
+			return;
+		}
 		Direction side = hit.getSide();
 		Vec3d normal = new Vec3d(side.getOffsetX(), side.getOffsetY(), side.getOffsetZ());
 		Vec3d vel = this.getVelocity();
@@ -204,7 +265,11 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 
 	private void catchDisc(PlayerEntity player) {
 		returned = true;
-		ItemStack stack = getDiscStack().copy();
+		ItemStack stack = stackToReturn();
+		if (!creative && isBroken(stack)) {
+			breakDisc((ServerWorld) this.getEntityWorld());
+			return;
+		}
 		if (!creative && !stack.isEmpty()) {
 			Hand hand = thrownFromOffhand ? Hand.OFF_HAND : Hand.MAIN_HAND;
 			if (player.getStackInHand(hand).isEmpty()) {
@@ -220,7 +285,11 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 
 	private void dropAndDiscard() {
 		returned = true;
-		ItemStack stack = getDiscStack().copy();
+		ItemStack stack = stackToReturn();
+		if (!creative && isBroken(stack)) {
+			breakDisc((ServerWorld) this.getEntityWorld());
+			return;
+		}
 		if (!creative && !stack.isEmpty()) {
 			this.dropStack((ServerWorld) this.getEntityWorld(), stack);
 		}
@@ -248,6 +317,7 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 		view.putInt("Outbound", outboundTicks);
 		view.putInt("Flight", flightTicks);
 		view.putDouble("Speed", speed);
+		view.putInt("Half", halfPoints);
 	}
 
 	@Override
@@ -261,5 +331,6 @@ public class ThrowingDiscEntity extends ProjectileEntity {
 		outboundTicks = view.getInt("Outbound", BASE_OUTBOUND_TICKS);
 		flightTicks = view.getInt("Flight", 0);
 		speed = view.getDouble("Speed", BASE_SPEED);
+		halfPoints = view.getInt("Half", 0);
 	}
 }

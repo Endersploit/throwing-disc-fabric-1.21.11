@@ -11,7 +11,9 @@ The returning throwing disc revealed at TwitchCon San Diego 2026 (planned for th
 - Damage matches the sword of the same material (wooden 4, stone 5, copper 5, golden 4, iron 6, diamond 7, netherite 8). Textures are the community recreations from the Minecraft Wiki, matched to the reveal.
 - Recipes: four ingots/diamonds in a plus shape (centre empty); netherite via smithing (netherite upgrade template + diamond disc + netherite ingot).
 
-Details Mojang has not shown (sounds, exact speeds, durability) use closest vanilla-style values; tune constants in `ThrowingDiscEntity`/`DiscTier`.
+Durability matches the sword of the same material (wooden 59, stone 131, copper 190, iron 250, golden 32, diamond 1561, netherite 2031). A throw costs 1 durability and each ricochet costs 0.5 (an odd leftover half is carried on the item); a disc at 0 breaks. Repair with the tier's material in an anvil/grindstone.
+
+Details Mojang has not shown (sounds, exact speeds) use closest vanilla-style values; tune constants in `ThrowingDiscEntity`/`DiscTier`.
 
 ## Server-authoritative
 All movement, collision, damage and returning run on the server; clients only render the entity along its synced velocity. The item is removed on throw and handed back on catch (or dropped if the thrower dies/leaves). Creative throws never consume the disc.

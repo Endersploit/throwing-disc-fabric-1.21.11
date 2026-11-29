@@ -71,7 +71,7 @@ public class DiscClientTest implements ClientModInitializer {
 					}
 				}
 			});
-			System.out.println("[DISCTEST] RESULT mainHand=" + main + " isDisc=" + main.isOf(ThrowingDiscMod.IRON));
+			System.out.println("[DISCTEST] RESULT mainHand=" + main + " isDisc=" + main.isOf(ThrowingDiscMod.IRON) + " damage=" + main.getDamage() + "/" + main.getMaxDamage());
 			shot(c, "99_after");
 		}
 		if (t == 215) {
