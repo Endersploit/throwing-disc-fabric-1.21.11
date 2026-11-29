@@ -11,12 +11,30 @@ base { archivesName = project.archives_base_name }
 repositories {}
 
 loom {
+	runs {
+		testClient {
+			client()
+			source "gametest"
+			runDir 'run-test'
+			programArgs '--quickPlaySingleplayer', 'W'
+		}
+	}
 	splitEnvironmentSourceSets()
 	mods {
 		"throwing_disc" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "throwing-disc-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
 	}
 }
 

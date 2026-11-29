@@ -16,6 +16,17 @@ Details Mojang has not shown (sounds, exact speeds, durability) use closest vani
 ## Server-authoritative
 All movement, collision, damage and returning run on the server; clients only render the entity along its synced velocity. The item is removed on throw and handed back on catch (or dropped if the thrower dies/leaves). Creative throws never consume the disc.
 
+## Install
+1. Install Fabric Loader 0.18.4+ and [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 1.21.11.
+2. Drop the jar from the [latest release](../../releases/latest) into `mods/`. **Both the server and every client need the mod** (it adds new items and an entity).
+3. Items are in the Combat creative tab or craftable (see below).
+
+## Disclaimer
+Unofficial fan implementation based on Mojang's public reveal. Not affiliated with or endorsed by Mojang or Microsoft. Textures are original recolors/downscales of the community recreation shown on the Minecraft Wiki.
+
+## Testing
+`gradle runTestClient` launches a real client with a scripted test (src/gametest) that throws a disc at a pig in front of a stone wall: verified rendering, throw, ricochet, damage and return to the main hand on 1.21.11.
+
 ## Build
 JDK 21 + Gradle 9.2: `gradle build` -> `build/libs/throwing-disc-1.0.0.jar`. GitHub Actions builds on every push and uploads the jar; tag `vX.Y.Z` to publish a release.
 Requires Fabric Loader 0.18.4+ and Fabric API 0.141.6+1.21.11 (or newer for 1.21.11).
